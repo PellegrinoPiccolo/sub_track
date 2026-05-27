@@ -1,16 +1,16 @@
 import React, { useMemo } from 'react'
-import { Pressable, ScrollView, Text, View } from 'react-native'
-import useTheme from '../../hook/ThemeHook'
-import useSubs from '../../hook/SubsHook'
-import useCurrency from '../../hook/CurrencyHook'
+import { Platform, Pressable, ScrollView, Text, View } from 'react-native'
+import useTheme from '../../../hook/ThemeHook'
+import useSubs from '../../../hook/SubsHook'
+import useCurrency from '../../../hook/CurrencyHook'
 import { useTranslation } from 'react-i18next'
 import { LinearGradient } from 'expo-linear-gradient'
 import { Ionicons } from '@expo/vector-icons'
-import { SubscriptionType } from '../../types/SubscriptionType'
-import SubIcon from '../../components/SubIcon'
+import { SubscriptionType } from '../../../types/SubscriptionType'
+import SubIcon from '../../../components/SubIcon'
 import { useRouter } from 'expo-router'
-import CurrencyExchange from '../../assets/icons/currency_exchange.svg'
-import CalendarToday from '../../assets/icons/calendar_today.svg'
+import CurrencyExchange from '../../../assets/icons/currency_exchange.svg'
+import CalendarToday from '../../../assets/icons/calendar_today.svg'
 
 const Wallet = () => {
   const { colorPalette } = useTheme()
@@ -120,7 +120,7 @@ const Wallet = () => {
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: colorPalette.background }}
-      contentContainerStyle={{ paddingBottom: 40 }}
+      contentContainerStyle={{ paddingBottom: Platform.OS === 'android' ? 120 : 40 }}
       showsVerticalScrollIndicator={false}
     >
       {/* Header gradient card */}

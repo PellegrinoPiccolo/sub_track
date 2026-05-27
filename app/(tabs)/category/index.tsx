@@ -1,10 +1,10 @@
 import React from 'react'
-import { ScrollView, Text, View } from 'react-native'
-import useTheme from '../../hook/ThemeHook';
+import { Platform, ScrollView, Text, View } from 'react-native'
+import useTheme from '../../../hook/ThemeHook';
 import { useTranslation } from 'react-i18next';
 import { Pie, PolarChart } from "victory-native";
-import useSubs from '../../hook/SubsHook';
-import useCurrency from '../../hook/CurrencyHook';
+import useSubs from '../../../hook/SubsHook';
+import useCurrency from '../../../hook/CurrencyHook';
 
 const Category = () => {
 
@@ -162,7 +162,9 @@ const Category = () => {
   return (
     <ScrollView showsVerticalScrollIndicator={false} style={{flex: 1, backgroundColor: colorPalette.background}}>
       <View style={{margin: 20,}}>
-        <Text style={{color: colorPalette.text, fontSize: 24, marginBottom: 10, fontWeight: 'bold'}}>{t('category.title')}</Text>
+        {Platform.OS === 'android' && 
+            <Text style={{color: colorPalette.text, fontSize: 24, marginBottom: 10, fontWeight: 'bold'}}>{t('category.title')}</Text>
+        }
         <Text style={{color: colorPalette.textSecondary, fontSize: 16, marginBottom: 10}}>{t('category.description')}</Text>
       </View>
       <View style={{flex: 1, marginTop: 20, width: '90%', flexDirection: 'column', alignItems: 'center', backgroundColor: colorPalette.backgroundSecondary, alignSelf: 'center', borderRadius: 12, padding: 20}}>

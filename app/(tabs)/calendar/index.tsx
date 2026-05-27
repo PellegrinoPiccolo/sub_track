@@ -4,11 +4,11 @@ import { Ionicons } from '@expo/vector-icons'
 import { LinearGradient } from 'expo-linear-gradient'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
-import useTheme from '../../hook/ThemeHook'
-import useSubs from '../../hook/SubsHook'
-import useCurrency from '../../hook/CurrencyHook'
-import SubIcon from '../../components/SubIcon'
-import { SubscriptionType } from '../../types/SubscriptionType'
+import useTheme from '../../../hook/ThemeHook'
+import useSubs from '../../../hook/SubsHook'
+import useCurrency from '../../../hook/CurrencyHook'
+import SubIcon from '../../../components/SubIcon'
+import { SubscriptionType } from '../../../types/SubscriptionType'
 
 const SCREEN_WIDTH = Dimensions.get('window').width
 const CELL_SIZE = Math.floor((SCREEN_WIDTH - 32 - 12) / 7) // 16px horizontal padding each side, 6 gaps of 2px
