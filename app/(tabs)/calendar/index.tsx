@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Pressable, ScrollView, Text, View, Dimensions } from 'react-native'
+import { Pressable, ScrollView, Text, View, Dimensions, Platform } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { LinearGradient } from 'expo-linear-gradient'
 import { useRouter } from 'expo-router'
@@ -212,7 +212,7 @@ const Calendar = () => {
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: colorPalette.background }}
-      contentContainerStyle={{ paddingBottom: 40 }}
+      contentContainerStyle={{ paddingBottom: Platform.OS === 'android' ? 120 : 40 }}
       showsVerticalScrollIndicator={false}
     >
       {/* Header gradient */}

@@ -161,7 +161,7 @@ const Category = () => {
 
   return (
     <ScrollView showsVerticalScrollIndicator={false} style={{flex: 1, backgroundColor: colorPalette.background}}>
-      <View style={{margin: 20,}}>
+      <View style={{margin: 20}}>
         {Platform.OS === 'android' && 
             <Text style={{color: colorPalette.text, fontSize: 24, marginBottom: 10, fontWeight: 'bold'}}>{t('category.title')}</Text>
         }
@@ -194,7 +194,7 @@ const Category = () => {
           })}
         </View>
       </View>
-      <View style={{margin: 20, marginTop: 40, marginBottom: 60, gap: 10}}>
+      <View style={{margin: 20, marginTop: 40, marginBottom: Platform.OS === 'android' ? 120 : 40, gap: 10}}>
         <Text style={{color: colorPalette.text, fontSize: 18, fontWeight: 'bold'}}>{t('category.categoryBreakdown')}</Text>
         {DATA.map((item, index) => {
           if(item.value === 0) return null;
