@@ -15,7 +15,8 @@ export const colorsThemePalette = {
     gradientColors: ['#F5C228', '#E8614A'],
     expiryUrgent: '#E53935',
     expiryWarning: '#F5A623',
-    expirySafe: '#2ECC71'
+    expirySafe: '#2ECC71',
+    indicator: '#e4e4e476'
   },
   dark: {
     background: '#0C0C10',
@@ -33,6 +34,7 @@ export const colorsThemePalette = {
     gradientColors: ['#F5C228', '#FF7043'],
     expiryUrgent: '#FF5252',
     expiryWarning: '#FFB300',
-    expirySafe: '#00E676'
+    expirySafe: '#00E676',
+    indicator: '#16161E'
   }
 };
