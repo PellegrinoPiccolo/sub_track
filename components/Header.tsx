@@ -1,9 +1,10 @@
 import React from 'react'
-import { View, Text, Image, Platform } from 'react-native'
+import { View, Text, Platform } from 'react-native'
 import { LinearGradient } from 'expo-linear-gradient';
 import Logo from '../assets/icon.png';
 import MaskedView from '@react-native-masked-view/masked-view'
 import useTheme from '../hook/ThemeHook';
+import { Image } from 'expo-image';
 
 const Header = () => {
 
@@ -40,7 +41,12 @@ const Header = () => {
                     borderRadius: 15, 
                     margin: Platform.OS === 'ios' ? 1 : 3
                 }}>
-                    <Image source={Logo} style={{ width: 30, height: 30, borderRadius: 5 }} />
+                    <Image
+                        source={Logo}
+                        style={{ width: 30, height: 30, borderRadius: 5 }}
+                        cachePolicy="memory-disk"   // cache in memoria + disco
+                        contentFit="cover"
+                    />
                 </View>
             </LinearGradient>
         </View>
