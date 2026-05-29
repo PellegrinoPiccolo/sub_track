@@ -10,7 +10,7 @@ const _layout = () => {
 
     const {colorPalette} = useTheme();
     const menu = useMenu();
-        const {t} = useTranslation();
+    const {t} = useTranslation();
 
   return (
     <StackHeader name="index" title={t('tabBar.calendar', 'Calendar')} headerRight={

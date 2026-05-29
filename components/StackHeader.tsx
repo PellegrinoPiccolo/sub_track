@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import useTheme from '../hook/ThemeHook';
 import { Stack } from 'expo-router';
 import { Platform, Pressable, View } from 'react-native';
@@ -14,6 +14,11 @@ interface StackHeaderProps {
 const StackHeader = ({name, title, headerRight}: StackHeaderProps) => {
 
     const {colorPalette} = useTheme();
+
+    const renderHeaderLeft = useCallback(() => (
+      <Header colorPalette={colorPalette} />
+    ), [colorPalette]);
+
 
   return (
     <Stack initialRouteName={name} screenOptions={{
@@ -34,9 +39,8 @@ const StackHeader = ({name, title, headerRight}: StackHeaderProps) => {
             },
             headerRight: () => headerRight,
             ...(Platform.OS === 'android' ? {
-            headerLeft: () => (
-              <Header />
-            )} : {})
+              headerLeft: renderHeaderLeft
+            } : {})
           }}
         />
     </Stack>

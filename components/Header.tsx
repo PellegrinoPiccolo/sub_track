@@ -3,12 +3,9 @@ import { View, Text } from 'react-native'
 import { LinearGradient } from 'expo-linear-gradient';
 import Logo from '../assets/icon.png';
 import MaskedView from '@react-native-masked-view/masked-view'
-import useTheme from '../hook/ThemeHook';
 import { Image } from 'expo-image';
 
-const Header = () => {
-
-    const {colorPalette} = useTheme();
+const Header = ({ colorPalette }: { colorPalette: any }) => {
 
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
