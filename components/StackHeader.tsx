@@ -3,9 +3,9 @@ import useTheme from '../hook/ThemeHook';
 import { Stack } from 'expo-router';
 import { Platform } from 'react-native';
 import Header from './Header';
-import { isLiquidGlassAvailable, isGlassEffectAPIAvailable } from 'expo-glass-effect';
+import { isLiquidGlassAvailable } from 'expo-glass-effect';
 
-const supportsLiquidGlass = isLiquidGlassAvailable() && isGlassEffectAPIAvailable();
+const supportsLiquidGlass = isLiquidGlassAvailable();
 
 interface StackHeaderProps {
     name: string;
