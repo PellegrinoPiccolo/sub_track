@@ -1,9 +1,11 @@
 import React, { useCallback } from 'react'
 import useTheme from '../hook/ThemeHook';
 import { Stack } from 'expo-router';
-import { Platform, Pressable, View } from 'react-native';
+import { Platform } from 'react-native';
 import Header from './Header';
+import { isLiquidGlassAvailable, isGlassEffectAPIAvailable } from 'expo-glass-effect';
 
+const supportsLiquidGlass = isLiquidGlassAvailable() && isGlassEffectAPIAvailable();
 
 interface StackHeaderProps {
     name: string;
@@ -31,7 +33,9 @@ const StackHeader = ({name, title, headerRight}: StackHeaderProps) => {
             title: Platform.OS === 'android' ? '' : title,
             headerLargeTitle: true,
             headerStyle: {
-              backgroundColor: Platform.OS === 'android' ? colorPalette.background : 'transparent',
+              backgroundColor: Platform.OS === 'android' ? 
+                colorPalette.background : 
+                (supportsLiquidGlass) ? 'transparent' : colorPalette.background,
             },
             headerTintColor: colorPalette.text,
             headerLargeTitleStyle: {
